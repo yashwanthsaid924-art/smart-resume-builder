@@ -1,0 +1,583 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #6366f1;
+    --secondary-color: #8b5cf6;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --light-gray: #f3f4f6;
+    --dark-gray: #374151;
+    --border-color: #e5e7eb;
+    --text-color: #1f2937;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Landing Section */
+.landing-section {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.landing-section.active {
+    display: flex;
+}
+
+.landing-container {
+    text-align: center;
+    color: white;
+    animation: slideInUp 0.6s ease;
+}
+
+.landing-container h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.landing-container p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #4f46e5;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(99, 102, 241, 0.3);
+}
+
+.btn-secondary {
+    background-color: #e5e7eb;
+    color: var(--text-color);
+}
+
+.btn-secondary:hover {
+    background-color: #d1d5db;
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #059669;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #dc2626;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: white;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.btn-close:hover {
+    opacity: 1;
+}
+
+/* Wizard Container */
+.wizard-container {
+    display: none;
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.wizard-container.active {
+    display: block;
+    animation: slideInUp 0.5s ease;
+}
+
+/* Progress Bar */
+.progress-bar {
+    height: 6px;
+    background-color: var(--light-gray);
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    width: 14%;
+    transition: width 0.4s ease;
+}
+
+/* Wizard Header */
+.wizard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--light-gray);
+}
+
+#stepCounter {
+    font-weight: 600;
+    color: var(--dark-gray);
+}
+
+/* Wizard Step */
+.wizard-step {
+    display: none;
+    padding: 40px;
+    animation: fadeIn 0.4s ease;
+}
+
+.wizard-step.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.wizard-step h2 {
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+/* Entry Group (for repeatable sections) */
+.entry-group {
+    background-color: var(--light-gray);
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--primary-color);
+    position: relative;
+}
+
+.entry-group .form-group {
+    margin-bottom: 12px;
+}
+
+.entry-group .btn-remove {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--danger-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: background-color 0.3s ease;
+}
+
+.entry-group .btn-remove:hover {
+    background-color: #dc2626;
+}
+
+/* Skills Badges */
+.skills-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.skill-badge {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Wizard Controls */
+.wizard-controls {
+    display: flex;
+    gap: 10px;
+    padding: 20px 40px;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--light-gray);
+    justify-content: flex-end;
+}
+
+/* Preview Section */
+.preview-section {
+    display: none;
+    max-width: 1100px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.preview-section.active {
+    display: block;
+    animation: slideInUp 0.5s ease;
+}
+
+.preview-header {
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--light-gray);
+    flex-wrap: wrap;
+}
+
+.preview-header .btn {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* Resume Container */
+.resume-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 0;
+    min-height: 800px;
+}
+
+.resume-left {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px 30px;
+}
+
+.resume-right {
+    padding: 40px 30px;
+    background-color: white;
+}
+
+/* Resume Sections */
+.resume-section {
+    margin-bottom: 30px;
+}
+
+.resume-section h3 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--light-gray);
+}
+
+.resume-right .resume-section h3 {
+    color: var(--primary-color);
+}
+
+/* Resume Header */
+.resume-header {
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--light-gray);
+    padding-bottom: 20px;
+}
+
+.resume-header h1 {
+    font-size: 2.5rem;
+    color: var(--text-color);
+}
+
+/* Photo Section */
+.photo-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.photo-section img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Contact Section */
+.contact-section {
+    margin-bottom: 30px;
+}
+
+.contact-section h3 {
+    color: white;
+    border-bottom-color: rgba(255, 255, 255, 0.3);
+    font-size: 1.2rem;
+}
+
+.contact-section p {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    word-break: break-all;
+}
+
+/* Skills Section */
+.skills-section h3 {
+    color: white;
+    border-bottom-color: rgba(255, 255, 255, 0.3);
+    font-size: 1.2rem;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skills-list .skill-badge {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Entry Display in Resume */
+.entry {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+}
+
+.entry:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.entry h4 {
+    color: var(--text-color);
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.entry .meta {
+    color: #0f1520;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.entry p {
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Print Styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .preview-section {
+        box-shadow: none;
+        max-width: 100%;
+        border-radius: 0;
+        margin: 0;
+    }
+
+    .resume-container {
+        grid-template-columns: 1fr 2fr;
+        min-height: auto;
+    }
+
+    @page {
+        margin: 0.5in;
+        size: A4;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .landing-container h1 {
+        font-size: 2rem;
+    }
+
+    .wizard-container,
+    .preview-section {
+        max-width: 100%;
+        border-radius: 0;
+    }
+
+    .wizard-step {
+        padding: 20px;
+    }
+
+    .wizard-controls {
+        padding: 15px 20px;
+        gap: 8px;
+    }
+
+    .wizard-controls .btn {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+    }
+
+    .resume-container {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-left,
+    .resume-right {
+        padding: 30px 20px;
+    }
+
+    .resume-header h1 {
+        font-size: 2rem;
+    }
+
+    .preview-header {
+        flex-direction: column;
+    }
+
+    .preview-header .btn {
+        width: 100%;
+    }
+
+    .entry-group .btn-remove {
+        position: static;
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+
+/* Dark Mode Support (Optional) */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    }
+
+    .wizard-container,
+    .preview-section {
+        background-color: #1f2937;
+        color: rgb(0, 0, 0);
+    }
+
+    .wizard-header {
+        background-color: #111827;
+        border-bottom-color: #374151;
+    }
+
+    .wizard-step h2,
+    .resume-section h3 {
+        color: var(--primary-color);
+    }
+
+    .form-control {
+        background-color: #374151;
+        color: white;
+        border-color: #4b5563;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary-color);
+    }
+
+    .entry-group {
+        background-color: #374151;
+        border-left-color: var(--primary-color);
+    }
+}

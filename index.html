@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Resume Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Landing Section -->
+    <section id="landing" class="landing-section active no-print">
+        <div class="landing-container">
+            <h1>🚀 Smart Resume Builder</h1>
+            <p>Create a professional resume in minutes with our intuitive wizard.</p>
+            <button class="btn btn-primary" onclick="startWizard()">Build My Resume</button>
+        </div>
+    </section>
+
+    <!-- Wizard Container -->
+    <div id="wizard" class="wizard-container">
+        <!-- Progress Bar -->
+        <div class="progress-bar no-print">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Step Counter & Navigation -->
+        <div class="wizard-header no-print">
+            <span id="stepCounter">Step 1 of 7</span>
+            <button class="btn-close" onclick="resetWizard()">✕</button>
+        </div>
+
+        <!-- Step 1: Personal Info -->
+        <section class="wizard-step active" data-step="1">
+            <h2>Personal Information</h2>
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="name" placeholder="John Doe" class="form-control" oninput="autoSave()">
+            </div>
+            <div class="form-group">
+                <label>Email *</label>
+                <input type="email" id="email" placeholder="john@example.com" class="form-control" oninput="autoSave()">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" id="phone" placeholder="+1 (555) 123-4567" class="form-control" oninput="autoSave()">
+            </div>
+            <div class="form-group">
+                <label>Address</label>
+                <input type="text" id="address" placeholder="City, State" class="form-control" oninput="autoSave()">
+            </div>
+            <div class="form-group">
+                <label>LinkedIn Profile</label>
+                <input type="url" id="linkedin" placeholder="https://linkedin.com/in/johndoe" class="form-control" oninput="autoSave()">
+            </div>
+            <div class="form-group">
+                <label>Photo URL (Optional)</label>
+                <input type="url" id="photoUrl" placeholder="https://example.com/photo.jpg" class="form-control" oninput="autoSave()">
+            </div>
+        </section>
+
+        <!-- Step 2: Education -->
+        <section class="wizard-step" data-step="2">
+            <h2>Education</h2>
+            <div id="educationContainer"></div>
+            <button class="btn btn-secondary" onclick="addEducation()">+ Add Education</button>
+        </section>
+
+        <!-- Step 3: Work Experience -->
+        <section class="wizard-step" data-step="3">
+            <h2>Work Experience</h2>
+            <div id="workContainer"></div>
+            <button class="btn btn-secondary" onclick="addWork()">+ Add Work Experience</button>
+        </section>
+
+        <!-- Step 4: Skills -->
+        <section class="wizard-step" data-step="4">
+            <h2>Skills</h2>
+            <div class="form-group">
+                <label>Skills (comma-separated) *</label>
+                <textarea id="skills" placeholder="JavaScript, React, Node.js, CSS, HTML" class="form-control" rows="5" oninput="autoSave()"></textarea>
+                <small>Example: JavaScript, React, Python, Data Analysis</small>
+            </div>
+            <div id="skillsBadges" class="skills-badges"></div>
+        </section>
+
+        <!-- Step 5: Projects -->
+        <section class="wizard-step" data-step="5">
+            <h2>Projects</h2>
+            <div id="projectsContainer"></div>
+            <button class="btn btn-secondary" onclick="addProject()">+ Add Project</button>
+        </section>
+
+        <!-- Step 6: Achievements -->
+        <section class="wizard-step" data-step="6">
+            <h2>Achievements & Certifications</h2>
+            <div class="form-group">
+                <label>Achievements</label>
+                <textarea id="achievements" placeholder="List your key achievements and certifications..." class="form-control" rows="6" oninput="autoSave()"></textarea>
+            </div>
+        </section>
+
+        <!-- Step 7: Declaration -->
+        <section class="wizard-step" data-step="7">
+            <h2>Declaration</h2>
+            <div class="form-group">
+                <label>Declaration</label>
+                <textarea id="declaration" class="form-control" rows="6" oninput="autoSave()">I hereby declare that the information provided above is true and accurate to the best of my knowledge.</textarea>
+            </div>
+            <div class="form-group">
+                <label>Date *</label>
+                <input type="date" id="declarationDate" class="form-control" oninput="autoSave()">
+            </div>
+        </section>
+
+        <!-- Wizard Controls -->
+        <div class="wizard-controls no-print">
+            <button class="btn btn-secondary" id="backBtn" onclick="previousStep()" style="display:none;">← Back</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">Next →</button>
+            <button class="btn btn-success" id="previewBtn" style="display:none;" onclick="showPreview()">Preview Resume</button>
+        </div>
+    </div>
+
+    <!-- Preview Section -->
+    <section id="preview" class="preview-section">
+        <div class="preview-header no-print">
+            <button class="btn btn-secondary" onclick="hidePreview()">← Edit Resume</button>
+            <button class="btn btn-success" onclick="window.print()">🖨️ Print / Download PDF</button>
+            <button class="btn btn-danger" onclick="clearAllData()">🗑️ Clear All Data</button>
+        </div>
+
+        <div class="resume-container">
+            <!-- Left Column -->
+            <div class="resume-left">
+                <!-- Photo -->
+                <div id="photoSection" class="photo-section" style="display:none;">
+                    <img id="photoDisplay" src="" alt="Profile Photo">
+                </div>
+
+                <!-- Contact Info -->
+                <div class="contact-section">
+                    <h3>Contact</h3>
+                    <p><strong>Email:</strong> <span id="resumeEmail">-</span></p>
+                    <p><strong>Phone:</strong> <span id="resumePhone">-</span></p>
+                    <p><strong>Address:</strong> <span id="resumeAddress">-</span></p>
+                    <p><strong>LinkedIn:</strong> <span id="resumeLinkedin">-</span></p>
+                </div>
+
+                <!-- Skills -->
+                <div class="skills-section">
+                    <h3>Skills</h3>
+                    <div id="resumeSkills" class="skills-list"></div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="resume-right">
+                <!-- Header -->
+                <div class="resume-header">
+                    <h1 id="resumeName">-</h1>
+                </div>
+
+                <!-- Education -->
+                <div id="educationSection" class="resume-section" style="display:none;">
+                    <h3>Education</h3>
+                    <div id="resumeEducation"></div>
+                </div>
+
+                <!-- Work Experience -->
+                <div id="workSection" class="resume-section" style="display:none;">
+                    <h3>Work Experience</h3>
+                    <div id="resumeWork"></div>
+                </div>
+
+                <!-- Projects -->
+                <div id="projectsSection" class="resume-section" style="display:none;">
+                    <h3>Projects</h3>
+                    <div id="resumeProjects"></div>
+                </div>
+
+                <!-- Achievements -->
+                <div id="achievementsSection" class="resume-section" style="display:none;">
+                    <h3>Achievements</h3>
+                    <div id="resumeAchievements"></div>
+                </div>
+
+                <!-- Declaration -->
+                <div id="declarationSection" class="resume-section" style="display:none;">
+                    <h3>Declaration</h3>
+                    <p id="resumeDeclaration"></p>
+                    <p id="resumeDeclarationDate"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
